@@ -1,6 +1,9 @@
 # How to provide LLM access during workshops
 
-Historically computational infrastructure for workshops has largely focused on facilitating access to hardware resources such as CPUs, RAM, GPUs, and storage. However, the rapid uptake of LLMs is adding a new dimension to workshop planning: access to LLMs! This document outlines best practices for providing LLM access during workshops, ensuring that participants can effectively utilize these models in their learning and projects.
+Historically computational infrastructure for workshops has largely focused on facilitating access to hardware resources such as CPUs, RAM, GPUs, and storage. However, the rapid uptake of LLMs is adding a new dimension to workshop planning: access to LLMs! LLM access is generally independent of computational infrastructure choice. You can use LLMs in JupyterLab, Codespaces, or on premise servers.
+
+This document outlines best practices for providing LLM access during workshops, ensuring that participants can effectively utilize these models in their learning and projects.
+
 
 ## Option 1. BYO (Bring Your Own)
 
@@ -21,7 +24,7 @@ If you have *owner* permissions to an AWS or Azure account it is very easy to cr
 
 A proxy server sits between participants and an LLM service such as AWS Bedrock (*or your own hosted LLM*). The proxy server can manage access to the LLM service, enforce usage limits, and provide a single point of contact for participants. This approach allows you to provide access to multiple LLMs without requiring participants to create their own accounts and use personal credit cards!
 
-A proxy server takes some effort to set up, but the University of Washington has a great open source setup [LLMoxie](https://github.com/uw-ssec/llmoxie) that uses [LiteLLM](https://www.litellm.ai).
+A proxy server takes some effort to set up, but the University of Washington Scientific Software Engineering Center (SSEC) has a great open source setup [LLMoxie](https://github.com/uw-ssec/llmoxie) that uses [LiteLLM](https://www.litellm.ai).
 
 ### Proxy server setup
 
@@ -33,6 +36,9 @@ If you have admin access to a LiteLLM server the typical steps are as follows wh
 3. **Add one "virtual key" per participant** to the team (you can specifiy individual budgets and key expiry dates here if desired).
 4. Share the LiteLLM server URL and a unique virtual key with each participant. The virtual key will be used to authenticate requests to the proxy server, which will then forward the requests to the LLM service using the long-lived API key.
 
+#### Sharing Per-user API Keys
+
+Typically workshops use a messaging platform such as Slack, Discord, or Zulip for group communication. One strategy is simply to share participant keys in a direct message to each participant. More sophisticated automated approaches are possible, for example UW SSEC has an 'sandbox' service that automatically provisions GitHub Codespaces with a unique virtual key for each participant at startup: https://github.com/uw-ssec/llmoxie-rse-sandbox.
 
 ### Proxy server usage
 
