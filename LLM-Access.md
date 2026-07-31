@@ -115,11 +115,11 @@ A convenient approach for this is to create a pre-project configuration file in 
 
 In addition to the above settings you also need to set the following environment variables to point to the proxy server:
 ```bash
-export ANTHROPIC_API_BASE_URL=https://<your-proxy-server-url>
+export ANTHROPIC_BASE_URL=https://<your-proxy-server-url>
 export ANTHROPIC_API_KEY=sk-aaaaabbbbbcccccddddd
 ```
 
-NOTE: `ANTHROPIC_API_BASE_URL == LITELLM_BASE_URL` and `ANTHROPIC_API_KEY == LITELLM_AUTH_TOKEN` from above. It's just that Claude Code looks for the `ANTHROPIC_*` environment variables instead of the `LITELLM_*` environment variables.
+NOTE: `ANTHROPIC_BASE_URL == LITELLM_BASE_URL` and `ANTHROPIC_API_KEY == LITELLM_AUTH_TOKEN` from above. It's just that Claude Code looks for the `ANTHROPIC_*` environment variables instead of the `LITELLM_*` environment variables.
 
 Then invoking `claude` code in a terminal from the project directory will automatically use the proxy server to access the LLMs. This allows participants to use Claude Code without needing to manage their own API keys or subscriptions.
 
